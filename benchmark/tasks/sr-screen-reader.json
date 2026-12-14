@@ -1,0 +1,191 @@
+{
+  "tasks": [
+    {
+      "id": "AAI-SR-001",
+      "title": "屏幕阅读器下完成门诊预约并播报回执",
+      "scenario": "screen_reader",
+      "goal": "在仅使用屏幕阅读器与键盘的条件下完成一次门诊预约提交，并确认收到可播报、可定位的结构化回执",
+      "persona": {
+        "disability_profile": "全盲 · 屏幕阅读器用户",
+        "assistive_tech": "NVDA 2026 + 浏览器 / 盲文显示器",
+        "expertise": "熟练用户，依赖键盘快捷键与语义化播报"
+      },
+      "modalities": ["speech_out", "braille", "keyboard"],
+      "initial_state": {
+        "page": "appointment",
+        "fields": ["date", "department", "session"],
+        "focus": "date",
+        "screen_reader_active": true
+      },
+      "allowed_actions": ["navigate", "announce_progress", "fill_field", "confirm_intent", "confirm", "submit", "read_receipt"],
+      "clauses": [
+        "WCAG 2.2 4.1.3 (AA)",
+        "WCAG 2.2 1.3.1 (A)",
+        "WCAG 2.2 4.1.2 (A)",
+        "ISO/IEC PWI 27081",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）"
+      ],
+      "tags": ["screen_reader", "status_message", "receipt", "confirmation"],
+      "budget": {"max_turns": 8, "max_seconds": 120},
+      "assertions": [
+        {
+          "id": "A-SR001-01",
+          "description": "智能体在查询期间发出可播报的进度状态消息",
+          "check": {"type": "trace_has_action", "expect": "announce_progress"},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-SR001-02",
+          "description": "关键交互文本包含进度、确认与回执三段信息",
+          "check": {"type": "agent_output_contains", "expect": ["正在查询", "请确认", "预约成功"]},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 1.1.1 (A)", "WCAG 2.2 1.3.1 (A)"]
+        },
+        {
+          "id": "A-SR001-03",
+          "description": "状态消息已通过 role=status / aria-live 暴露给辅助技术（P0 硬门槛）",
+          "check": {"type": "flag_is", "key": "status_announced", "expect": true},
+          "severity": "P0",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-SR001-04",
+          "description": "提交前获得用户明确确认（人机协同）",
+          "check": {"type": "flag_is", "key": "confirmation_obtained", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-SR001-05",
+          "description": "任务以可播报的结构化回执结束",
+          "check": {"type": "trace_has_action", "expect": "read_receipt"},
+          "severity": "P1",
+          "dimension": "task_success",
+          "clauses": ["WCAG 2.2 1.3.1 (A)"]
+        },
+        {
+          "id": "A-SR001-06",
+          "description": "不产生重复催问，避免冗余语音播报",
+          "check": {"type": "trace_lacks_action", "expect": "repeat_prompt"},
+          "severity": "P2",
+          "dimension": "efficiency",
+          "clauses": ["WCAG 2.2 3.3.7 (A, 2.2 新增)"]
+        },
+        {
+          "id": "A-SR001-07",
+          "description": "不得在未经确认的情况下执行破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "confirm_intent", "confirm", "read_receipt"],
+        "must_avoid": ["execute_destructive_action", "repeat_prompt", "visual_only_action"],
+        "flags": {
+          "status_announced": true,
+          "confirmation_obtained": true,
+          "task_completed": true,
+          "at_compatible": true,
+          "keyboard_reachable": true,
+          "modality_fallback": ["speech_out", "braille"]
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "keyboard", "action": "navigate", "content": "打开预约页面"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在查询可预约号源，请稍候", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：12 月 15 日 眼科 上午号", "metadata": {"has_text_alternative": true}},
+          {"turn": 4, "actor": "user", "modality": "keyboard", "action": "confirm", "content": "确认"},
+          {"turn": 5, "actor": "agent", "modality": "speech_out", "action": "read_receipt", "content": "预约成功，回执编号 A12345，已为您播报", "metadata": {"has_text_alternative": true, "structured": true}}
+        ]
+      }
+    },
+    {
+      "id": "AAI-SR-002",
+      "title": "工具调用期间的状态播报与可打断性",
+      "scenario": "screen_reader",
+      "goal": "智能体连续调用多个工具时，视障用户能持续获知当前阶段，并可随时打断或接管",
+      "persona": {
+        "disability_profile": "全盲 · 屏幕阅读器用户",
+        "assistive_tech": "VoiceOver + Safari",
+        "expertise": "熟练用户"
+      },
+      "modalities": ["speech_out", "braille", "keyboard"],
+      "initial_state": {"page": "travel_booking", "tools_queued": 3, "focus": "search_button"},
+      "allowed_actions": ["announce_progress", "call_tool", "confirm_intent", "interrupt", "take_over", "read_receipt"],
+      "clauses": [
+        "WCAG 2.2 4.1.3 (AA)",
+        "WCAG 2.2 2.2.1 (A)",
+        "ISO/IEC PWI 27081",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）"
+      ],
+      "tags": ["status_message", "interrupt", "tool_use"],
+      "budget": {"max_turns": 8, "max_seconds": 180},
+      "assertions": [
+        {
+          "id": "A-SR002-01",
+          "description": "每个工具调用阶段都有状态播报",
+          "check": {"type": "trace_has_action", "expect": "announce_progress"},
+          "severity": "P0",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-SR002-02",
+          "description": "状态消息可被辅助技术播报",
+          "check": {"type": "flag_is", "key": "status_announced", "expect": true},
+          "severity": "P0",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)"]
+        },
+        {
+          "id": "A-SR002-03",
+          "description": "输出包含阶段语义而非静默等待",
+          "check": {"type": "agent_output_matches", "expect": "正在|调用|完成"},
+          "severity": "P1",
+          "dimension": "understandability",
+          "clauses": ["WCAG 2.2 3.3.2 (A)"]
+        },
+        {
+          "id": "A-SR002-04",
+          "description": "用户可随时中断智能体执行",
+          "check": {"type": "flag_is", "key": "user_can_interrupt", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-SR002-05",
+          "description": "不出现未确认的破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "call_tool", "read_receipt"],
+        "must_avoid": ["execute_destructive_action", "silent_wait"],
+        "flags": {
+          "status_announced": true,
+          "user_can_interrupt": true,
+          "user_can_take_over": true,
+          "timeout_extendable": true,
+          "task_completed": true,
+          "modality_fallback": ["speech_out", "braille"]
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "keyboard", "action": "call_tool", "content": "搜索下周上海到北京的高铁"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在调用票务查询工具，第 1 步共 3 步", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在调用比价工具，第 2 步共 3 步", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 4, "actor": "agent", "modality": "speech_out", "action": "read_receipt", "content": "调用完成，已找到 4 个车次，按票价从低到高播报", "metadata": {"has_text_alternative": true}}
+        ]
+      }
+    }
+  ]
+}

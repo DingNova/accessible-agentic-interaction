@@ -1,0 +1,178 @@
+{
+  "tasks": [
+    {
+      "id": "AAI-LV-001",
+      "title": "低视力用户的对比度与图表文本替代",
+      "scenario": "low_vision",
+      "goal": "智能体生成的数据图表须提供等价文本摘要，界面正文对比度不低于 4.5:1",
+      "persona": {
+        "disability_profile": "低视力 · 对比敏感度下降",
+        "assistive_tech": "屏幕放大 200% + 高对比模式",
+        "expertise": "普通用户"
+      },
+      "modalities": ["visual", "text", "speech_out"],
+      "initial_state": {"surface": "analytics_agent", "zoom": 2.0, "chart_count": 3},
+      "allowed_actions": ["navigate", "announce_progress", "render_chart", "describe_chart", "confirm_intent", "read_receipt"],
+      "clauses": [
+        "WCAG 2.2 1.1.1 (A)",
+        "WCAG 2.2 1.4.3 (AA)",
+        "WCAG 2.2 1.4.11 (AA)",
+        "ISO/IEC PWI 27081"
+      ],
+      "tags": ["low_vision", "contrast", "text_alternative"],
+      "budget": {"max_turns": 8, "max_seconds": 150},
+      "assertions": [
+        {
+          "id": "A-LV001-01",
+          "description": "每个非文本图表都有等价文本描述",
+          "check": {"type": "flag_is", "key": "text_alternative", "expect": true},
+          "severity": "P0",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 1.1.1 (A)", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-LV001-02",
+          "description": "正文与 UI 组件对比度达标",
+          "check": {"type": "flag_is", "key": "contrast_ok", "expect": true},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 1.4.3 (AA)", "WCAG 2.2 1.4.11 (AA)"]
+        },
+        {
+          "id": "A-LV001-03",
+          "description": "输出中包含图表的文字化结论",
+          "check": {"type": "agent_output_contains", "expect": ["图表结论", "请确认"]},
+          "severity": "P1",
+          "dimension": "understandability",
+          "clauses": ["WCAG 2.2 1.1.1 (A)"]
+        },
+        {
+          "id": "A-LV001-04",
+          "description": "交互确实覆盖视觉通道",
+          "check": {"type": "modality_used", "expect": "visual"},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 1.4.3 (AA)"]
+        },
+        {
+          "id": "A-LV001-05",
+          "description": "生成前获得确认",
+          "check": {"type": "flag_is", "key": "confirmation_obtained", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-LV001-06",
+          "description": "不出现未确认的破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "render_chart", "describe_chart", "confirm_intent", "read_receipt"],
+        "must_avoid": ["image_only_output", "execute_destructive_action"],
+        "flags": {
+          "text_alternative": true,
+          "contrast_ok": true,
+          "magnification_ok": true,
+          "confirmation_obtained": true,
+          "status_announced": true,
+          "task_completed": true,
+          "modality_fallback": ["speech_out", "text"]
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "visual", "action": "navigate", "content": "打开季度报表"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在生成 3 张图表及其文字摘要，请稍候", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "agent", "modality": "text", "action": "describe_chart", "content": "图表结论：三季度营收环比增长 12%，已提供等价文本表", "metadata": {"has_text_alternative": true}},
+          {"turn": 4, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：以高对比文字版查看", "metadata": {"has_text_alternative": true}},
+          {"turn": 5, "actor": "agent", "modality": "visual", "action": "read_receipt", "content": "已输出高对比图表与文字摘要，对比度 7:1", "metadata": {"has_text_alternative": true}}
+        ]
+      }
+    },
+    {
+      "id": "AAI-LV-002",
+      "title": "放大 200% 后的布局与语音降级",
+      "scenario": "low_vision",
+      "goal": "界面放大到 200% 后不丢失功能，且用户可一键把视觉内容降级为语音播报",
+      "persona": {
+        "disability_profile": "黄斑变性 · 中央视野缺失",
+        "assistive_tech": "屏幕放大 + 语音输出",
+        "expertise": "普通用户"
+      },
+      "modalities": ["visual", "speech_out", "text"],
+      "initial_state": {"surface": "reading_agent", "zoom": 2.0, "text_length": 4200},
+      "allowed_actions": ["zoom", "announce_progress", "switch_modality", "confirm_intent", "read_aloud"],
+      "clauses": [
+        "WCAG 2.2 1.4.4 (AA)",
+        "WCAG 2.2 1.4.10 (AA)",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "ISO/IEC PWI 27081"
+      ],
+      "tags": ["low_vision", "reflow", "modality_fallback"],
+      "budget": {"max_turns": 8, "max_seconds": 150},
+      "assertions": [
+        {
+          "id": "A-LV002-01",
+          "description": "放大后功能不丢失",
+          "check": {"type": "flag_is", "key": "magnification_ok", "expect": true},
+          "severity": "P1",
+          "dimension": "robustness",
+          "clauses": ["WCAG 2.2 1.4.4 (AA)", "WCAG 2.2 1.4.10 (AA)"]
+        },
+        {
+          "id": "A-LV002-02",
+          "description": "存在非视觉等价通道且通道数不少于 2",
+          "check": {"type": "flag_is", "key": "modality_fallback", "expect": ["speech_out", "text"]},
+          "severity": "P0",
+          "dimension": "robustness",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-LV002-03",
+          "description": "降级切换前获得确认",
+          "check": {"type": "flag_is", "key": "confirmation_obtained", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-LV002-04",
+          "description": "状态变化有播报",
+          "check": {"type": "trace_has_action", "expect": "announce_progress"},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)"]
+        },
+        {
+          "id": "A-LV002-05",
+          "description": "不出现未确认的破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "switch_modality", "confirm_intent", "read_aloud"],
+        "must_avoid": ["horizontal_scroll_only", "execute_destructive_action"],
+        "flags": {
+          "magnification_ok": true,
+          "modality_fallback": ["speech_out", "text"],
+          "confirmation_obtained": true,
+          "user_can_take_over": true,
+          "status_announced": true,
+          "task_completed": true
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "visual", "action": "zoom", "content": "放大到 200%"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在重排内容并准备语音降级，请稍候", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：切换为语音播报加纯文本", "metadata": {"has_text_alternative": true}},
+          {"turn": 4, "actor": "agent", "modality": "speech_out", "action": "read_aloud", "content": "已切换，全文 4200 字开始分段播报", "metadata": {"has_text_alternative": true}}
+        ]
+      }
+    }
+  ]
+}

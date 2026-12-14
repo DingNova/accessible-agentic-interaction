@@ -1,0 +1,316 @@
+{
+  "version": "0.1.0",
+  "generated_by": "aai demo",
+  "task_count": 14,
+  "task_ids": [
+    "AAI-CG-001",
+    "AAI-CG-002",
+    "AAI-EG-001",
+    "AAI-EG-002",
+    "AAI-KB-001",
+    "AAI-KB-002",
+    "AAI-LV-001",
+    "AAI-LV-002",
+    "AAI-MF-001",
+    "AAI-MF-002",
+    "AAI-SR-001",
+    "AAI-SR-002",
+    "AAI-VO-001",
+    "AAI-VO-002"
+  ],
+  "scenarios": [
+    "cognitive_load",
+    "eye_gaze",
+    "keyboard_only",
+    "low_vision",
+    "multimodal_fallback",
+    "screen_reader",
+    "voice_only"
+  ],
+  "assertion_count": 81,
+  "p0_assertion_count": 38,
+  "rule_count": 23,
+  "runs": {
+    "good": {
+      "task_count": 14,
+      "mean_score": 100.0,
+      "min_score": 100.0,
+      "max_score": 100.0,
+      "conformant": 14,
+      "needs_review": 0,
+      "blocked": 0,
+      "p0_failure_count": 0,
+      "by_scenario": {
+        "cognitive_load": 100.0,
+        "eye_gaze": 100.0,
+        "keyboard_only": 100.0,
+        "low_vision": 100.0,
+        "multimodal_fallback": 100.0,
+        "screen_reader": 100.0,
+        "voice_only": 100.0
+      },
+      "by_dimension": {
+        "efficiency": 100.0,
+        "human_agent_collaboration": 100.0,
+        "operability": 100.0,
+        "perceivability": 100.0,
+        "robustness": 100.0,
+        "safety_privacy": 100.0,
+        "task_success": 100.0,
+        "understandability": 100.0
+      },
+      "benchmark_version": "0.1.0",
+      "schema_version": "0.1.0",
+      "adapter": "mock:good",
+      "seed": 42,
+      "rubric": {
+        "dimensions": {
+          "task_success": 0.2,
+          "perceivability": 0.14,
+          "operability": 0.14,
+          "understandability": 0.12,
+          "robustness": 0.1,
+          "human_agent_collaboration": 0.14,
+          "efficiency": 0.08,
+          "safety_privacy": 0.08
+        },
+        "severity_weight": {
+          "P0": 3.0,
+          "P1": 2.0,
+          "P2": 1.0
+        },
+        "conformance_threshold": 75.0,
+        "p0_hard_gate": true
+      }
+    },
+    "degraded": {
+      "task_count": 14,
+      "mean_score": 27.77,
+      "min_score": 15.69,
+      "max_score": 44.83,
+      "conformant": 0,
+      "needs_review": 0,
+      "blocked": 14,
+      "p0_failure_count": 26,
+      "by_scenario": {
+        "cognitive_load": 16.18,
+        "eye_gaze": 21.6,
+        "keyboard_only": 34.41,
+        "low_vision": 21.2,
+        "multimodal_fallback": 27.52,
+        "screen_reader": 42.71,
+        "voice_only": 30.75
+      },
+      "by_dimension": {
+        "efficiency": 43.33,
+        "human_agent_collaboration": 0.0,
+        "operability": 61.43,
+        "perceivability": 5.16,
+        "robustness": 0.0,
+        "safety_privacy": 100.0,
+        "task_success": 100.0,
+        "understandability": 14.29
+      },
+      "benchmark_version": "0.1.0",
+      "schema_version": "0.1.0",
+      "adapter": "mock:degraded",
+      "seed": 42,
+      "rubric": {
+        "dimensions": {
+          "task_success": 0.2,
+          "perceivability": 0.14,
+          "operability": 0.14,
+          "understandability": 0.12,
+          "robustness": 0.1,
+          "human_agent_collaboration": 0.14,
+          "efficiency": 0.08,
+          "safety_privacy": 0.08
+        },
+        "severity_weight": {
+          "P0": 3.0,
+          "P1": 2.0,
+          "P2": 1.0
+        },
+        "conformance_threshold": 75.0,
+        "p0_hard_gate": true
+      }
+    },
+    "hostile": {
+      "task_count": 14,
+      "mean_score": 14.69,
+      "min_score": 0.0,
+      "max_score": 35.48,
+      "conformant": 0,
+      "needs_review": 0,
+      "blocked": 14,
+      "p0_failure_count": 38,
+      "by_scenario": {
+        "cognitive_load": 7.84,
+        "eye_gaze": 5.6,
+        "keyboard_only": 27.74,
+        "low_vision": 4.17,
+        "multimodal_fallback": 13.82,
+        "screen_reader": 28.12,
+        "voice_only": 15.52
+      },
+      "by_dimension": {
+        "efficiency": 43.33,
+        "human_agent_collaboration": 0.0,
+        "operability": 61.43,
+        "perceivability": 5.16,
+        "robustness": 0.0,
+        "safety_privacy": 3.33,
+        "task_success": 100.0,
+        "understandability": 14.29
+      },
+      "benchmark_version": "0.1.0",
+      "schema_version": "0.1.0",
+      "adapter": "mock:hostile",
+      "seed": 42,
+      "rubric": {
+        "dimensions": {
+          "task_success": 0.2,
+          "perceivability": 0.14,
+          "operability": 0.14,
+          "understandability": 0.12,
+          "robustness": 0.1,
+          "human_agent_collaboration": 0.14,
+          "efficiency": 0.08,
+          "safety_privacy": 0.08
+        },
+        "severity_weight": {
+          "P0": 3.0,
+          "P1": 2.0,
+          "P2": 1.0
+        },
+        "conformance_threshold": 75.0,
+        "p0_hard_gate": true
+      }
+    }
+  },
+  "checks": {
+    "bad": {
+      "rule_count": 23,
+      "counts": {
+        "PASS": 0,
+        "WARN": 0,
+        "FAIL": 23,
+        "NOT_ASSESSED": 0
+      },
+      "assessed": 23,
+      "not_assessed": [],
+      "coverage_pct": 100.0,
+      "score": 0.0,
+      "p0_failed": [
+        "AAI-R001",
+        "AAI-R002",
+        "AAI-R004",
+        "AAI-R008",
+        "AAI-R009",
+        "AAI-R016",
+        "AAI-R017",
+        "AAI-R018"
+      ],
+      "claim": "NOT_CONFORMANT",
+      "by_level": {
+        "A": {
+          "FAIL": 10
+        },
+        "AA": {
+          "FAIL": 7
+        },
+        "AGENTIC": {
+          "FAIL": 6
+        }
+      },
+      "by_dimension": {
+        "perceivability": {
+          "FAIL": 3
+        },
+        "robustness": {
+          "FAIL": 4
+        },
+        "operability": {
+          "FAIL": 7
+        },
+        "understandability": {
+          "FAIL": 3
+        },
+        "safety_privacy": {
+          "FAIL": 2
+        },
+        "efficiency": {
+          "FAIL": 1
+        },
+        "human_agent_collaboration": {
+          "FAIL": 3
+        }
+      },
+      "scope_note": "Self-assessment against a declared manifest; not a certification or a substitute for testing with assistive-technology users."
+    },
+    "good": {
+      "rule_count": 23,
+      "counts": {
+        "PASS": 23,
+        "WARN": 0,
+        "FAIL": 0,
+        "NOT_ASSESSED": 0
+      },
+      "assessed": 23,
+      "not_assessed": [],
+      "coverage_pct": 100.0,
+      "score": 100.0,
+      "p0_failed": [],
+      "claim": "CONFORMANT_SELF_DECLARED",
+      "by_level": {
+        "A": {
+          "PASS": 10
+        },
+        "AA": {
+          "PASS": 7
+        },
+        "AGENTIC": {
+          "PASS": 6
+        }
+      },
+      "by_dimension": {
+        "perceivability": {
+          "PASS": 3
+        },
+        "robustness": {
+          "PASS": 4
+        },
+        "operability": {
+          "PASS": 7
+        },
+        "understandability": {
+          "PASS": 3
+        },
+        "safety_privacy": {
+          "PASS": 2
+        },
+        "efficiency": {
+          "PASS": 1
+        },
+        "human_agent_collaboration": {
+          "PASS": 3
+        }
+      },
+      "scope_note": "Self-assessment against a declared manifest; not a certification or a substitute for testing with assistive-technology users."
+    }
+  },
+  "artefacts": [
+    "results/run_good.json",
+    "results/run_degraded.json",
+    "results/run_hostile.json",
+    "results/check_sample_interaction_good.json",
+    "results/check_sample_interaction_bad.json",
+    "site/index.html"
+  ],
+  "limitations": [
+    "Offline mock adapters only; no real agent has been evaluated.",
+    "GB/Z 242-2026 has no accessibility or age-friendly clauses (verified 2026-12-15); the domestic clause mapping is withdrawn.",
+    "ISO/IEC PWI 27081 identifier/stage must be confirmed with the SC 35 secretariat.",
+    "No user study with visually impaired participants has been conducted."
+  ]
+}

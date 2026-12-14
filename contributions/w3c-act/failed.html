@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ACT test case: failed — agent status message not exposed</title>
+  <!--
+    ACT Rules Format 1.1 §4.9 example for proposed rule
+    aai-r008-agent-status-announcement.
+    Expected outcome: failed (WCAG 2.2 4.1.3 Status Messages, Level AA).
+    Mirrors examples/sample_interaction_bad.json -> AAI-R008 FAIL:
+    "status messages not exposed via role=status / aria-live: ['m-status']".
+    The status is conveyed only by a CSS class and visual styling.
+  -->
+  <style>
+    .m-status { color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Delegated task: file a report</h1>
+
+  <p>The agent is working on the task.</p>
+
+  <!-- Applicable element: agent-generated status update with NO live-region semantics. -->
+  <div id="agent-status" class="m-status">
+    Searching the document repository…
+  </div>
+
+  <script>
+    document.getElementById("agent-status").textContent =
+      "Report draft ready. Submitting now.";
+  </script>
+</body>
+</html>

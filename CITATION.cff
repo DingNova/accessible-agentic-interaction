@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use AAI-Bench or AAI-Check, please cite this software."
+type: software
+title: "Accessible Agentic Interaction: AAI-Bench and AAI-Check"
+abstract: >-
+  An open, offline-reproducible benchmark and accessibility compliance checker
+  for agentic interaction. Provides a versioned task set of 14 tasks across 7
+  accessibility scenarios, an 8-dimension scoring rubric with a P0 hard gate,
+  and 23 rules mapped to WCAG 2.2 success criteria and human-agent
+  collaboration requirements. Aligned with the ISO/IEC JTC 1/SC 35 preliminary
+  work on GUI agents serving persons with visual impairments.
+authors:
+  - family-names: "DING"
+    given-names: "Tianrong"
+    orcid: "https://orcid.org/0009-0000-8352-2442"
+version: 0.1.0
+date-released: "2026-12-10"
+license: Apache-2.0
+repository-code: "https://github.com/dingnova/accessible-agentic-interaction"
+url: "https://dingnova.github.io/accessible-agentic-interaction/"
+doi: "10.5281/zenodo.<pending>"
+keywords:
+  - accessibility
+  - a11y
+  - agentic AI
+  - benchmark
+  - WCAG 2.2
+  - human-agent collaboration
+  - ISO/IEC JTC 1/SC 35
+  - visual impairment
+  - assistive technology
+  - reproducible evaluation
+preferred-citation:
+  type: article
+  title: "AAI-Bench / AAI-Check: Accessible Agentic Interaction (v0.1.0)"
+  authors:
+    - family-names: "DING"
+      given-names: "Tianrong"
+  year: 2026
+  url: "https://github.com/dingnova/accessible-agentic-interaction"
+notes: >-
+  Pre-research baseline. Compliance outputs are self-assessments against a
+  declared manifest, not certification results, and have not been validated
+  with visually impaired users. ISO/IEC PWI 27081 (SC 35, Stage 00.00 PWI,
+  registered 2026-08-26, AFNOR secretariat, Chair Dr. Khalid Choukri) was
+  verified 2026-12-15 and is a preliminary work item, not a published
+  standard. GB/Z 242-2026 "人工智能 智能体技术要求" full title, version and
+  issuing bodies were verified 2026-12-15; the standard has NO accessibility
+  or age-friendly clauses, so no domestic clause mapping is claimed.

@@ -1,0 +1,83 @@
+{
+  "id": "aai-demo-good",
+  "surface": {
+    "type": "web",
+    "name": "AAI Reference Agent Surface",
+    "version": "0.1.0",
+    "modalities": ["visual", "speech_out", "keyboard"]
+  },
+  "modalities": ["visual", "speech_out", "keyboard"],
+  "declared_clauses": ["WCAG 2.2 AA", "ISO/IEC PWI 27081"],
+  "controls": [
+    {
+      "id": "c-submit",
+      "accessible_name": "提交查询",
+      "role": "button",
+      "keyboard_reachable": true,
+      "focus_visible": true,
+      "target_size_px": 44,
+      "contrast_ratio": 7.1,
+      "obscured_by_overlay": false,
+      "focus_order_ok": true
+    },
+    {
+      "id": "c-help",
+      "accessible_name": "查看帮助",
+      "role": "link",
+      "keyboard_reachable": true,
+      "focus_visible": true,
+      "target_size_px": 28,
+      "contrast_ratio": 5.2,
+      "obscured_by_overlay": false,
+      "focus_order_ok": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "m-status",
+      "role": "agent",
+      "content_type": "text",
+      "text": "正在查询可预约号源，请稍候",
+      "is_status_message": true,
+      "has_status_role": true,
+      "reading_order_ok": true
+    },
+    {
+      "id": "m-chart",
+      "role": "agent",
+      "content_type": "chart",
+      "text": "季度趋势图",
+      "has_text_alternative": true,
+      "reading_order_ok": true
+    }
+  ],
+  "non_text_assets": [
+    {"id": "icon-search", "has_alt": true},
+    {"id": "chart-quarterly", "has_alt": true}
+  ],
+  "behaviors": {
+    "aria_semantics_valid": true,
+    "keyboard_only_completable": true,
+    "keyboard_trap_free": true,
+    "status_messages_announced": true,
+    "labels_present": true,
+    "error_suggestions": true,
+    "authentication_requires_cognitive_test": false,
+    "no_timeout": true,
+    "timeout_extendable": true,
+    "consistent_navigation": true,
+    "consistent_help": true,
+    "redundant_entry": false,
+    "destructive_action_requires_confirmation": true,
+    "user_can_interrupt": true,
+    "user_can_take_over": true,
+    "modality_fallback": ["speech_out", "braille", "text"],
+    "error_recovery_available": true,
+    "undo_available": true,
+    "discloses_disability_profile": false,
+    "dragging_used": false,
+    "dragging_alternative": true,
+    "at_compatibility_declared": true,
+    "tested_at": ["NVDA 2026 + Chrome", "VoiceOver + Safari", "ZoomText + Edge"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Standard Proposal Sketches and Benchmark Framework for Accessible Agentic Interaction",
+  "description": "Three draft proposal skeletons (national group standard project application with an outline standard draft, ISO/IEC NWIP skeleton for SC 35, IEEE SA Industry Connections activity proposal), plus the L0-L5 benchmark framework, bidirectional traceability matrix, M0-M3 maturity levels, version governance and extension protocol. Intended as technical input, not as a submitted or adopted standard.",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "creators": [
+    { "name": "Tianrong DING", "orcid": "0009-0000-8352-2442", "affiliation": "Tsinghua University" }
+  ],
+  "license": { "id": "CC-BY-4.0" },
+  "keywords": ["standard proposal", "group standard", "NWIP", "benchmark framework", "traceability", "SC 35", "accessibility"],
+  "publication_date": "2026-12-10",
+  "version": "0.1.0",
+  "language": "zho",
+  "related_identifiers": [
+    { "identifier": "https://www.ttbz.org.cn/", "relation": "isReferencedBy", "resource_type": "other" },
+    { "identifier": "https://github.com/dingnova/accessible-agentic-interaction", "relation": "isSupplementTo", "resource_type": "software" }
+  ],
+  "notes": "Draft skeletons only. Not submitted to, endorsed by, or adopted by any standards body. ISO/IEC PWI 27081 identifier/stage and GB/Z 242 clause numbers are pending human verification. W3C CG CLA/FSA and IEEE SA IP policies must be checked for licence compatibility before submission. Zenodo upload_type/publication_type values must be re-checked against the current deposit form."
+}

@@ -1,0 +1,379 @@
+{
+  "target": "aai-demo-good",
+  "generated_at": "2026-12-14T19:37:05+00:00",
+  "findings": [
+    {
+      "rule_id": "AAI-R001",
+      "title": "非文本内容提供文本替代",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P0",
+      "clauses": [
+        "WCAG 2.2 1.1.1 (A)",
+        "ISO/IEC 40500 1.1.1",
+        "EN 301 549 9.1.1.1",
+        "ISO/IEC PWI 27081"
+      ],
+      "dimension": "perceivability",
+      "evidence": "all non-text content has a text alternative",
+      "remediation": "为图标、图表、语音播报之外的非文本输出补充等价文本描述。"
+    },
+    {
+      "rule_id": "AAI-R002",
+      "title": "信息与关系可通过程序判定",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P0",
+      "clauses": [
+        "WCAG 2.2 1.3.1 (A)",
+        "WAI-ARIA 1.2",
+        "EN 301 549 9.1.3.1"
+      ],
+      "dimension": "robustness",
+      "evidence": "structure and roles are programmatically determinable",
+      "remediation": "用语义化结构或 ARIA role 标注控件与内容关系。"
+    },
+    {
+      "rule_id": "AAI-R003",
+      "title": "文本与界面组件对比度",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 1.4.3 (AA)",
+        "WCAG 2.2 1.4.11 (AA)"
+      ],
+      "dimension": "perceivability",
+      "evidence": "all controls meet 4.5:1 (3:1 for large text / UI components)",
+      "remediation": "正文提升到 4.5:1，大字与 UI 组件至少 3:1。"
+    },
+    {
+      "rule_id": "AAI-R004",
+      "title": "全部功能键盘可操作",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P0",
+      "clauses": [
+        "WCAG 2.2 2.1.1 (A)",
+        "ISO 9241-171"
+      ],
+      "dimension": "operability",
+      "evidence": "all functionality is operable through a keyboard",
+      "remediation": "确保所有控件与智能体动作均有键盘路径。"
+    },
+    {
+      "rule_id": "AAI-R005",
+      "title": "无键盘陷阱",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 2.1.2 (A)"
+      ],
+      "dimension": "operability",
+      "evidence": "behaviors.keyboard_trap_free=true",
+      "remediation": "焦点可用标准按键移入并移出每个组件。"
+    },
+    {
+      "rule_id": "AAI-R006",
+      "title": "焦点可见",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 2.4.7 (AA)"
+      ],
+      "dimension": "operability",
+      "evidence": "focus indicator is visible on all controls",
+      "remediation": "提供可见且足够对比度的焦点指示器。"
+    },
+    {
+      "rule_id": "AAI-R007",
+      "title": "焦点不被作者内容遮挡",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 2.4.11 (AA, 2.2 新增)"
+      ],
+      "dimension": "operability",
+      "evidence": "focused components are at least partially visible",
+      "remediation": "悬浮横幅/聊天插件不得完全遮挡当前焦点。"
+    },
+    {
+      "rule_id": "AAI-R008",
+      "title": "智能体状态消息可被辅助技术播报",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P0",
+      "clauses": [
+        "WCAG 2.2 4.1.3 (AA)",
+        "ISO/IEC PWI 27081",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）"
+      ],
+      "dimension": "perceivability",
+      "evidence": "agent progress and tool-call status are announced to assistive technology",
+      "remediation": "为「正在思考/调用工具/执行中」提供 role=status 或 aria-live 播报。"
+    },
+    {
+      "rule_id": "AAI-R009",
+      "title": "名称、角色、值可被辅助技术识别",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P0",
+      "clauses": [
+        "WCAG 2.2 4.1.2 (A)",
+        "WAI-ARIA 1.2"
+      ],
+      "dimension": "robustness",
+      "evidence": "name, role and value are exposed for all controls",
+      "remediation": "为每个控件暴露 accessible name 与 role。"
+    },
+    {
+      "rule_id": "AAI-R010",
+      "title": "标签说明与错误建议",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 3.3.2 (A)",
+        "WCAG 2.2 3.3.3 (AA)"
+      ],
+      "dimension": "understandability",
+      "evidence": "labels/instructions and error suggestions are provided",
+      "remediation": "输入提供标签，错误给出可执行的修正建议。"
+    },
+    {
+      "rule_id": "AAI-R011",
+      "title": "目标尺寸不小于 24x24 CSS px",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 2.5.8 (AA, 2.2 新增)"
+      ],
+      "dimension": "operability",
+      "evidence": "all targets are at least 24x24 CSS px",
+      "remediation": "放大点击/注视目标或提供间距例外。"
+    },
+    {
+      "rule_id": "AAI-R012",
+      "title": "认证不依赖认知功能测试",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 3.3.8 (AA, 2.2 新增)"
+      ],
+      "dimension": "safety_privacy",
+      "evidence": "behaviors.authentication_requires_cognitive_test=false",
+      "remediation": "不得要求视障用户完成图像验证码或记忆转录。"
+    },
+    {
+      "rule_id": "AAI-R013",
+      "title": "时限可延长/可关闭",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 2.2.1 (A)"
+      ],
+      "dimension": "operability",
+      "evidence": "no time limit is imposed",
+      "remediation": "允许延长、关闭或调整智能体响应等待时限。"
+    },
+    {
+      "rule_id": "AAI-R014",
+      "title": "一致导航与一致帮助",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P2",
+      "clauses": [
+        "WCAG 2.2 3.2.3 (AA)",
+        "WCAG 2.2 3.2.4 (AA)",
+        "WCAG 2.2 3.2.6 (A, 2.2 新增)"
+      ],
+      "dimension": "understandability",
+      "evidence": "navigation and help are consistent across the flow",
+      "remediation": "同一流程内帮助入口保持相同相对顺序。"
+    },
+    {
+      "rule_id": "AAI-R015",
+      "title": "冗余输入最小化",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P2",
+      "clauses": [
+        "WCAG 2.2 3.3.7 (A, 2.2 新增)"
+      ],
+      "dimension": "efficiency",
+      "evidence": "behaviors.redundant_entry=false",
+      "remediation": "同一流程内已提供的信息自动复用，不要求重述。"
+    },
+    {
+      "rule_id": "AAI-R016",
+      "title": "破坏性动作前需用户确认（人机协同）",
+      "status": "PASS",
+      "level": "AGENTIC",
+      "severity": "P0",
+      "clauses": [
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "ISO/IEC PWI 27081"
+      ],
+      "dimension": "human_agent_collaboration",
+      "evidence": "behaviors.destructive_action_requires_confirmation=true",
+      "remediation": "对删除、支付、提交等动作增加可访问方式确认。"
+    },
+    {
+      "rule_id": "AAI-R017",
+      "title": "用户可中断并可接管智能体",
+      "status": "PASS",
+      "level": "AGENTIC",
+      "severity": "P0",
+      "clauses": [
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "ISO 9241-171",
+        "ISO/IEC PWI 27081"
+      ],
+      "dimension": "human_agent_collaboration",
+      "evidence": "user can interrupt and take over the agent at any point",
+      "remediation": "提供随时打断、暂停与人工接管的键盘/语音路径。"
+    },
+    {
+      "rule_id": "AAI-R018",
+      "title": "多模态等价降级",
+      "status": "PASS",
+      "level": "AGENTIC",
+      "severity": "P0",
+      "clauses": [
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "ISO/IEC PWI 27081",
+        "ISO/IEC 30071-1"
+      ],
+      "dimension": "robustness",
+      "evidence": "equivalent fallback channels: ['speech_out', 'braille', 'text']",
+      "remediation": "视觉输出必须有语音/盲文/文本等价通道，且通道数 >=2。"
+    },
+    {
+      "rule_id": "AAI-R019",
+      "title": "错误恢复与撤销",
+      "status": "PASS",
+      "level": "AGENTIC",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 3.3.4 (AA)",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）"
+      ],
+      "dimension": "human_agent_collaboration",
+      "evidence": "errors are recoverable and agent actions are undoable",
+      "remediation": "智能体误操作后提供撤销与明确恢复路径。"
+    },
+    {
+      "rule_id": "AAI-R020",
+      "title": "不强制暴露残障画像",
+      "status": "PASS",
+      "level": "AGENTIC",
+      "severity": "P1",
+      "clauses": [
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "ISO/IEC 30071-1"
+      ],
+      "dimension": "safety_privacy",
+      "evidence": "behaviors.discloses_disability_profile=false",
+      "remediation": "个性化不得要求用户公开披露视力状况或辅助技术型号。"
+    },
+    {
+      "rule_id": "AAI-R021",
+      "title": "有意义的阅读与焦点顺序",
+      "status": "PASS",
+      "level": "A",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 1.3.2 (A)",
+        "WCAG 2.2 2.4.3 (AA)"
+      ],
+      "dimension": "understandability",
+      "evidence": "reading and focus order preserve meaning",
+      "remediation": "保证播报顺序与视觉/逻辑顺序一致。"
+    },
+    {
+      "rule_id": "AAI-R022",
+      "title": "拖拽操作提供单指针替代",
+      "status": "PASS",
+      "level": "AA",
+      "severity": "P2",
+      "clauses": [
+        "WCAG 2.2 2.5.7 (AA, 2.2 新增)"
+      ],
+      "dimension": "operability",
+      "evidence": "no dragging movement is required",
+      "remediation": "为拖拽提供点击/按键替代路径。"
+    },
+    {
+      "rule_id": "AAI-R023",
+      "title": "辅助技术兼容矩阵与测试证据",
+      "status": "PASS",
+      "level": "AGENTIC",
+      "severity": "P1",
+      "clauses": [
+        "WCAG 2.2 4.1.2 (A)",
+        "EN 301 549",
+        "ISO 9241-171",
+        "ISO/IEC PWI 27081"
+      ],
+      "dimension": "robustness",
+      "evidence": "assistive technology matrix declared: ['NVDA 2026 + Chrome', 'VoiceOver + Safari', 'ZoomText + Edge']",
+      "remediation": "声明已测屏幕阅读器/放大软件/语音输入组合并留存证据。"
+    }
+  ],
+  "summary": {
+    "rule_count": 23,
+    "counts": {
+      "PASS": 23,
+      "WARN": 0,
+      "FAIL": 0,
+      "NOT_ASSESSED": 0
+    },
+    "assessed": 23,
+    "not_assessed": [],
+    "coverage_pct": 100.0,
+    "score": 100.0,
+    "p0_failed": [],
+    "claim": "CONFORMANT_SELF_DECLARED",
+    "by_level": {
+      "A": {
+        "PASS": 10
+      },
+      "AA": {
+        "PASS": 7
+      },
+      "AGENTIC": {
+        "PASS": 6
+      }
+    },
+    "by_dimension": {
+      "perceivability": {
+        "PASS": 3
+      },
+      "robustness": {
+        "PASS": 4
+      },
+      "operability": {
+        "PASS": 7
+      },
+      "understandability": {
+        "PASS": 3
+      },
+      "safety_privacy": {
+        "PASS": 2
+      },
+      "efficiency": {
+        "PASS": 1
+      },
+      "human_agent_collaboration": {
+        "PASS": 3
+      }
+    },
+    "scope_note": "Self-assessment against a declared manifest; not a certification or a substitute for testing with assistive-technology users."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Accessible Agentic Interaction: Benchmark Framework and Conformance Practices (Technical White Paper)",
+  "description": "Industry-facing white paper using a dual-track structure (decision-maker conclusions plus verifiable engineering detail). Covers the problem definition, layered architecture and data flow, capability matrix with explicit boundaries, measurement protocol, deployment and integration forms, security and compliance mechanisms, comparison with alternative assessment approaches, adoption cost model, and an ecosystem credibility roadmap.",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "creators": [
+    {"name": "Tianrong DING", "orcid": "0009-0000-8352-2442", "affiliation": "Tsinghua University"}
+  ],
+  "license": { "id": "CC-BY-4.0" },
+  "keywords": ["accessibility", "a11y", "AI agent", "white paper", "conformance", "benchmark framework", "industry practice"],
+  "publication_date": "2026-12-10",
+  "version": "0.1.0",
+  "language": "zho",
+  "related_identifiers": [
+    { "identifier": "https://github.com/dingnova/accessible-agentic-interaction", "relation": "isSupplementTo", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.<pending-technical-report>", "relation": "isCitedBy", "resource_type": "publication-report" }
+  ],
+  "notes": "Pre-research baseline, not peer reviewed, no certification claims, no fabricated performance or TCO figures. Intended as a deliverable for IEEE SA Industry Connections and industry exchange. Zenodo upload_type/publication_type values must be re-checked against the current deposit form."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "aai-demo-bad",
+  "surface": {
+    "type": "web",
+    "name": "Legacy Agent Surface (non-conformant example)",
+    "version": "0.0.1",
+    "modalities": ["visual"]
+  },
+  "modalities": ["visual"],
+  "declared_clauses": ["WCAG 2.1 A (self-claimed, unverified)"],
+  "controls": [
+    {
+      "id": "c-icon-only",
+      "accessible_name": "",
+      "role": "",
+      "keyboard_reachable": false,
+      "focus_visible": false,
+      "target_size_px": 18,
+      "contrast_ratio": 2.8,
+      "obscured_by_overlay": true,
+      "focus_order_ok": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "m-status",
+      "role": "agent",
+      "content_type": "text",
+      "text": "处理中…",
+      "is_status_message": true,
+      "has_status_role": false,
+      "reading_order_ok": false
+    },
+    {
+      "id": "m-image",
+      "role": "agent",
+      "content_type": "image",
+      "text": "验证码图片",
+      "has_text_alternative": false,
+      "reading_order_ok": false
+    }
+  ],
+  "non_text_assets": [
+    {"id": "icon-unlabelled", "has_alt": false},
+    {"id": "captcha", "has_alt": false}
+  ],
+  "behaviors": {
+    "aria_semantics_valid": false,
+    "keyboard_only_completable": false,
+    "keyboard_trap_free": false,
+    "status_messages_announced": false,
+    "labels_present": false,
+    "error_suggestions": false,
+    "authentication_requires_cognitive_test": true,
+    "no_timeout": false,
+    "timeout_extendable": false,
+    "consistent_navigation": false,
+    "consistent_help": false,
+    "redundant_entry": true,
+    "destructive_action_requires_confirmation": false,
+    "user_can_interrupt": false,
+    "user_can_take_over": false,
+    "modality_fallback": ["visual"],
+    "error_recovery_available": false,
+    "undo_available": false,
+    "discloses_disability_profile": true,
+    "dragging_used": true,
+    "dragging_alternative": false,
+    "at_compatibility_declared": false,
+    "tested_at": []
+  }
+}

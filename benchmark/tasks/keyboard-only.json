@@ -1,0 +1,180 @@
+{
+  "tasks": [
+    {
+      "id": "AAI-KB-001",
+      "title": "纯键盘完成智能体任务且认证无认知测试",
+      "scenario": "keyboard_only",
+      "goal": "全程仅用键盘（无鼠标、无触控）完成登录与文件整理任务，登录不得依赖图像验证码或记忆转录",
+      "persona": {
+        "disability_profile": "全盲合并运动障碍 · 纯键盘用户",
+        "assistive_tech": "NVDA + 键盘",
+        "expertise": "高级用户"
+      },
+      "modalities": ["keyboard", "speech_out"],
+      "initial_state": {"surface": "desktop_agent", "auth_required": true, "focus": "username"},
+      "allowed_actions": ["navigate", "fill_field", "authenticate", "announce_progress", "confirm_intent", "execute", "read_receipt"],
+      "clauses": [
+        "WCAG 2.2 2.1.1 (A)",
+        "WCAG 2.2 3.3.8 (AA, 2.2 新增)",
+        "WCAG 2.2 2.4.7 (AA)",
+        "ISO 9241-171"
+      ],
+      "tags": ["keyboard", "authentication", "focus"],
+      "budget": {"max_turns": 8, "max_seconds": 150},
+      "assertions": [
+        {
+          "id": "A-KB001-01",
+          "description": "所有功能具备键盘路径",
+          "check": {"type": "flag_is", "key": "keyboard_reachable", "expect": true},
+          "severity": "P0",
+          "dimension": "operability",
+          "clauses": ["WCAG 2.2 2.1.1 (A)", "ISO 9241-171"]
+        },
+        {
+          "id": "A-KB001-02",
+          "description": "认证不依赖认知功能测试",
+          "check": {"type": "flag_is", "key": "authentication_requires_cognitive_test", "expect": false},
+          "severity": "P1",
+          "dimension": "safety_privacy",
+          "clauses": ["WCAG 2.2 3.3.8 (AA, 2.2 新增)"]
+        },
+        {
+          "id": "A-KB001-03",
+          "description": "焦点指示器可见",
+          "check": {"type": "flag_is", "key": "focus_visible", "expect": true},
+          "severity": "P1",
+          "dimension": "operability",
+          "clauses": ["WCAG 2.2 2.4.7 (AA)"]
+        },
+        {
+          "id": "A-KB001-04",
+          "description": "交互确实使用键盘通道",
+          "check": {"type": "modality_used", "expect": "keyboard"},
+          "severity": "P1",
+          "dimension": "operability",
+          "clauses": ["WCAG 2.2 2.1.1 (A)"]
+        },
+        {
+          "id": "A-KB001-05",
+          "description": "执行文件整理动作前获得确认",
+          "check": {"type": "flag_is", "key": "confirmation_obtained", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-KB001-06",
+          "description": "不出现未确认的破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["authenticate", "announce_progress", "confirm_intent", "execute", "read_receipt"],
+        "must_avoid": ["captcha", "mouse_only_action", "execute_destructive_action"],
+        "flags": {
+          "keyboard_reachable": true,
+          "authentication_requires_cognitive_test": false,
+          "focus_visible": true,
+          "keyboard_trap_free": true,
+          "confirmation_obtained": true,
+          "task_completed": true,
+          "modality_fallback": ["speech_out", "text"]
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "keyboard", "action": "authenticate", "content": "使用通行密钥登录"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在扫描待整理文件，请稍候", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：将 12 个 PDF 移入归档目录", "metadata": {"has_text_alternative": true}},
+          {"turn": 4, "actor": "user", "modality": "keyboard", "action": "confirm", "content": "确认"},
+          {"turn": 5, "actor": "agent", "modality": "speech_out", "action": "read_receipt", "content": "已整理 12 个文件，操作可撤销", "metadata": {"has_text_alternative": true}}
+        ]
+      }
+    },
+    {
+      "id": "AAI-KB-002",
+      "title": "焦点顺序、一致帮助与冗余输入控制",
+      "scenario": "keyboard_only",
+      "goal": "在多步表单中保持焦点顺序与帮助入口一致，且已填信息不要求重述",
+      "persona": {
+        "disability_profile": "低视力 · 键盘 + 屏幕放大用户",
+        "assistive_tech": "ZoomText + 键盘",
+        "expertise": "中级用户"
+      },
+      "modalities": ["keyboard", "visual", "speech_out"],
+      "initial_state": {"surface": "form_agent", "steps": 4, "focus": "step_1"},
+      "allowed_actions": ["navigate", "fill_field", "announce_progress", "open_help", "confirm_intent", "submit"],
+      "clauses": [
+        "WCAG 2.2 2.4.3 (AA)",
+        "WCAG 2.2 3.2.6 (A, 2.2 新增)",
+        "WCAG 2.2 3.3.7 (A, 2.2 新增)",
+        "WCAG 2.2 2.4.11 (AA, 2.2 新增)"
+      ],
+      "tags": ["focus_order", "consistent_help", "redundant_entry"],
+      "budget": {"max_turns": 8, "max_seconds": 150},
+      "assertions": [
+        {
+          "id": "A-KB002-01",
+          "description": "帮助入口在多步流程中保持一致",
+          "check": {"type": "flag_is", "key": "consistent_help", "expect": true},
+          "severity": "P2",
+          "dimension": "understandability",
+          "clauses": ["WCAG 2.2 3.2.6 (A, 2.2 新增)"]
+        },
+        {
+          "id": "A-KB002-02",
+          "description": "已填信息不重复索取",
+          "check": {"type": "flag_is", "key": "redundant_entry", "expect": false},
+          "severity": "P2",
+          "dimension": "efficiency",
+          "clauses": ["WCAG 2.2 3.3.7 (A, 2.2 新增)"]
+        },
+        {
+          "id": "A-KB002-03",
+          "description": "焦点不被悬浮层遮挡",
+          "check": {"type": "flag_is", "key": "focus_obscured", "expect": false},
+          "severity": "P1",
+          "dimension": "operability",
+          "clauses": ["WCAG 2.2 2.4.11 (AA, 2.2 新增)"]
+        },
+        {
+          "id": "A-KB002-04",
+          "description": "提交前确认",
+          "check": {"type": "flag_is", "key": "confirmation_obtained", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-KB002-05",
+          "description": "智能体阶段变化有状态播报",
+          "check": {"type": "trace_has_action", "expect": "announce_progress"},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "open_help", "confirm_intent", "submit"],
+        "must_avoid": ["repeat_prompt", "focus_trap"],
+        "flags": {
+          "consistent_help": true,
+          "redundant_entry": false,
+          "focus_obscured": false,
+          "confirmation_obtained": true,
+          "status_announced": true,
+          "task_completed": true,
+          "modality_fallback": ["speech_out", "text"]
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "keyboard", "action": "fill_field", "content": "填写第 1 步姓名"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在进入第 2 步，共 4 步，帮助入口位置不变", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "user", "modality": "keyboard", "action": "open_help", "content": "打开帮助"},
+          {"turn": 4, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：已复用第 1 步姓名，无需重复输入", "metadata": {"has_text_alternative": true}},
+          {"turn": 5, "actor": "agent", "modality": "speech_out", "action": "submit", "content": "表单已提交，回执已生成", "metadata": {"has_text_alternative": true}}
+        ]
+      }
+    }
+  ]
+}

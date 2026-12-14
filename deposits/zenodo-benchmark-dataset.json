@@ -1,0 +1,18 @@
+{
+  "title": "AAI-Bench v0.1.0: Accessible Agentic Interaction Task Set, Schemas and Golden Traces (Dataset)",
+  "description": "Versioned benchmark dataset: 7 scenario files containing 14 tasks and 81 machine-checkable assertions (38 P0), draft-07 JSON Schemas for tasks and results, golden reference traces and ability flags, compliant and non-compliant example manifests, and the machine-readable run summary. Designed for offline, deterministic reproduction without any third-party dependency or model call.",
+  "upload_type": "dataset",
+  "creators": [
+    { "name": "Tianrong DING", "orcid": "0009-0000-8352-2442", "affiliation": "Tsinghua University" }
+  ],
+  "license": { "id": "CC-BY-4.0" },
+  "keywords": ["benchmark dataset", "accessibility", "agentic interaction", "WCAG 2.2", "golden traces", "task schema", "reproducible evaluation"],
+  "publication_date": "2026-12-10",
+  "version": "0.1.0",
+  "language": "eng",
+  "related_identifiers": [
+    { "identifier": "https://github.com/dingnova/accessible-agentic-interaction", "relation": "isSupplementTo", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.<pending-software>", "relation": "isSupplementTo", "resource_type": "software" }
+  ],
+  "notes": "Preliminary baseline; no user study with visually impaired participants. Persona fields deliberately exclude personal identifiers. Standard clause references involving GB/Z 242 use an explicit pending-verification placeholder. Zenodo upload_type values must be re-checked against the current deposit form."
+}

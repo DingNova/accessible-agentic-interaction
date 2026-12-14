@@ -1,0 +1,82 @@
+{
+  "cluster": "Accessible Standards Cluster",
+  "version": "1.0",
+  "generated": "2026-12-14",
+  "specification": "docs/13-STANDARD-CLUSTER.md",
+  "core_layer": {
+    "specification": "docs/10-BENCHMARK-FRAMEWORK.md",
+    "immutable": true,
+    "layers": ["L0 terminology", "L1 capability-clause", "L2 task", "L3 rule", "L4 scoring-report", "L5 governance"],
+    "maturity": "M1 reproducible; M2 partial"
+  },
+  "axes": [
+    {
+      "id": "AX-1",
+      "name": "agentic",
+      "name_zh": "智能体",
+      "status": "active",
+      "horizon": "short",
+      "crosscutting": false,
+      "depends_on": ["core_layer"],
+      "drivers": ["ISO/IEC PWI 27081 (00.00)", "SC35 2026-07 Shenzhen PWI cluster", "IETF agentproto WG (2026-10-08)", "ITU-T F.748.93", "IEEE SA IC26-012", "RFC 9620 4.18"],
+      "deliverables": ["benchmark/tasks/*.json", "aai/checker.py::RULES", "docs/02", "docs/03", "results/SUMMARY.json"],
+      "activation_gate": "docs/13 section 6 (satisfied)",
+      "owner_actions": ["M1", "M2", "M15", "M9", "M14"],
+      "metrics": {"tasks": 14, "assertions": 81, "p0_assertions": 38, "rules": 23, "tests": 48}
+    },
+    {
+      "id": "AX-2",
+      "name": "embodied",
+      "name_zh": "具身智能",
+      "status": "staged",
+      "horizon": "mid",
+      "crosscutting": false,
+      "depends_on": ["AX-1", "AX-4", "AX-5"],
+      "drivers": ["ITU-T FG-EAI (2026-03-02)", "SC35 embodied robot interaction interface PWI", "IEEE SA IC26-014 / P7017", "ISO 31101:2023 / ISO 13482", "CN national standard: companion robot for persons with disabilities (2026-10-29 call for participants)"],
+      "deliverables": ["cluster/axes/embodied.md", "benchmark/tasks/embodied/ (planned)", "docs/09 group standard application"],
+      "activation_gate": "docs/13 section 6 (not yet satisfied)",
+      "owner_actions": ["M6", "M10", "M16", "M18"]
+    },
+    {
+      "id": "AX-3",
+      "name": "world-model",
+      "name_zh": "世界模型",
+      "status": "planned",
+      "horizon": "long",
+      "crosscutting": false,
+      "depends_on": ["AX-1", "AX-2", "AX-4"],
+      "drivers": ["ITU-T F.748.88/89 (home environment ontology KB)", "FSTR.FR-AcIn-VW", "IETF agentproto Reference Architecture", "ETSI DTR/HF-00301580 APIF"],
+      "deliverables": ["cluster/axes/world-model.md", "benchmark/tasks/world-model/ (planned)", "cross-channel state representation note"],
+      "activation_gate": "docs/13 section 6 (not yet satisfied)",
+      "owner_actions": ["M15", "M16"]
+    },
+    {
+      "id": "AX-4",
+      "name": "hci",
+      "name_zh": "人机交互",
+      "status": "staged",
+      "horizon": "mid",
+      "crosscutting": true,
+      "depends_on": ["core_layer"],
+      "drivers": ["SC35 Shenzhen PWI: eye gaze / surface EMG / generative auditory feedback / AUI affective computing", "ITU-T FSTP-ACC-AI / FSTR-BCI", "W3C COGA research modules / WCAG 3.0 / Personalization Semantics", "EN 301 549 V4.1.1", "ETSI APIF", "ISO 9241-171"],
+      "deliverables": ["cluster/axes/hci.md", "eye-gaze/EMG/BCI assertion types (planned)", "docs/01 clause matrix extension"],
+      "activation_gate": "docs/13 section 6 (not yet satisfied)",
+      "owner_actions": ["M11", "M16", "M17"]
+    },
+    {
+      "id": "AX-5",
+      "name": "safety-governance",
+      "name_zh": "安全治理",
+      "status": "staged",
+      "horizon": "crosscutting",
+      "crosscutting": true,
+      "depends_on": ["core_layer"],
+      "drivers": ["IEEE 7000 series / P7022 / P7023", "ISO/IEC JTC 1/SC 42 WG3 / DTS 25568", "ETSI TC SAI", "RFC 9620 4.18", "IETF 127 ai-in-standards", "CN age-friendly national standards: autonomy and digital dignity"],
+      "deliverables": ["cluster/axes/safety-governance.md", "AAI-R016/R017/R020 (already present in AX-1)", "governance clause matrix extension"],
+      "activation_gate": "docs/13 section 6 (partially satisfied via AX-1 P0 rules)",
+      "owner_actions": ["M12", "M14", "M17"]
+    }
+  ],
+  "invariants": ["core immutable", "axes pluggable", "clauses traceable", "verdicts reproducible", "versions traceable"],
+  "notes": "Axis statuses describe this open-source reference cluster only, not the status of any external standards project. All standard identifiers marked in docs/12 as pending verification remain pending."
+}

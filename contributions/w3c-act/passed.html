@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ACT test case: passed — agent status message exposed</title>
+  <!--
+    ACT Rules Format 1.1 §4.9 example for proposed rule
+    aai-r008-agent-status-announcement.
+    Expected outcome: passed (WCAG 2.2 4.1.3 Status Messages, Level AA).
+    The status container is exposed without a focus change.
+  -->
+</head>
+<body>
+  <h1>Delegated task: file a report</h1>
+
+  <p>The agent is working on the task. Progress is announced below.</p>
+
+  <!-- Applicable element: agent-generated status update, exposed via a live region. -->
+  <div id="agent-status" role="status" aria-live="polite" aria-atomic="true">
+    Searching the document repository…
+  </div>
+
+  <!-- Simulated later update (no focus change, no visual-only indicator). -->
+  <script>
+    document.getElementById("agent-status").textContent =
+      "Report draft ready. Awaiting your confirmation before submitting.";
+  </script>
+</body>
+</html>

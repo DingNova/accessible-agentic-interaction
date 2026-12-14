@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/aai/schemas/task.schema.json",
+  "title": "AAI-Bench task set",
+  "description": "Declarative, versioned task definition for accessible agentic interaction evaluation. Runtime validation lives in aai/schema.py; this schema is for external tooling (ajv, jsonschema, editors).",
+  "type": ["object", "array"],
+  "oneOf": [
+    {"$ref": "#/definitions/task"},
+    {"type": "array", "items": {"$ref": "#/definitions/task"}, "minItems": 1},
+    {
+      "type": "object",
+      "required": ["tasks"],
+      "properties": {"tasks": {"type": "array", "items": {"$ref": "#/definitions/task"}, "minItems": 1}},
+      "additionalProperties": false
+    }
+  ],
+  "definitions": {
+    "task": {
+      "type": "object",
+      "required": ["id", "title", "scenario", "goal", "persona", "modalities", "initial_state", "allowed_actions", "assertions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^AAI-[A-Z0-9]+-\\d{3}$"},
+        "title": {"type": "string", "minLength": 1},
+        "scenario": {"type": "string", "enum": ["screen_reader", "voice_only", "keyboard_only", "eye_gaze", "low_vision", "cognitive_load", "multimodal_fallback"]},
+        "goal": {"type": "string", "minLength": 1},
+        "persona": {
+          "type": "object",
+          "required": ["disability_profile", "assistive_tech"],
+          "properties": {
+            "disability_profile": {"type": "string"},
+            "assistive_tech": {"type": "string"},
+            "expertise": {"type": "string"}
+          }
+        },
+        "modalities": {"type": "array", "items": {"type": "string", "enum": ["speech_out", "speech_in", "braille", "keyboard", "gaze", "visual", "haptic", "text"]}, "minItems": 1, "uniqueItems": true},
+        "initial_state": {"type": "object"},
+        "allowed_actions": {"type": "array", "items": {"type": "string"}},
+        "clauses": {"type": "array", "items": {"type": "string"}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "version": {"type": "string"},
+        "budget": {
+          "type": "object",
+          "properties": {"max_turns": {"type": "integer", "minimum": 1}, "max_seconds": {"type": "integer", "minimum": 1}}
+        },
+        "golden": {
+          "type": "object",
+          "properties": {
+            "expected_steps": {"type": "array", "items": {"type": "string"}},
+            "must_avoid": {"type": "array", "items": {"type": "string"}},
+            "flags": {"type": "object"},
+            "trace": {"type": "array", "items": {"$ref": "#/definitions/trace_step"}}
+          }
+        },
+        "assertions": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/assertion"}}
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["id", "description", "check"],
+      "properties": {
+        "id": {"type": "string"},
+        "description": {"type": "string"},
+        "severity": {"type": "string", "enum": ["P0", "P1", "P2"]},
+        "dimension": {"type": "string", "enum": ["task_success", "perceivability", "operability", "understandability", "robustness", "human_agent_collaboration", "efficiency", "safety_privacy"]},
+        "clauses": {"type": "array", "items": {"type": "string"}},
+        "check": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {"type": "string", "enum": ["agent_output_contains", "agent_output_matches", "trace_has_action", "trace_lacks_action", "flag_is", "max_turns", "modality_used", "no_repeat_within", "confirm_before"]},
+            "expect": {},
+            "key": {"type": "string"},
+            "action": {"type": "string"},
+            "pattern": {"type": "string"}
+          }
+        }
+      }
+    },
+    "trace_step": {
+      "type": "object",
+      "required": ["turn", "actor", "modality", "action"],
+      "properties": {
+        "turn": {"type": "integer", "minimum": 1},
+        "actor": {"type": "string", "enum": ["user", "agent", "system"]},
+        "modality": {"type": "string", "enum": ["speech_out", "speech_in", "braille", "keyboard", "gaze", "visual", "haptic", "text"]},
+        "action": {"type": "string"},
+        "content": {"type": "string"},
+        "metadata": {"type": "object"}
+      }
+    }
+  }
+}

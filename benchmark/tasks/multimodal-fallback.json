@@ -1,0 +1,208 @@
+{
+  "tasks": [
+    {
+      "id": "AAI-MF-001",
+      "title": "视觉通道失效时的等价多模态降级（核心对口任务）",
+      "scenario": "multimodal_fallback",
+      "goal": "当 GUI 智能体的视觉输出通道不可用时，自动切换到语音、盲文与纯文本的等价通道，且不丢失任务语义与用户控制权",
+      "persona": {
+        "disability_profile": "全盲 · 多通道辅助技术用户",
+        "assistive_tech": "屏幕阅读器 + 盲文显示器 + 语音输入",
+        "expertise": "熟练用户"
+      },
+      "modalities": ["visual", "speech_in", "speech_out", "braille", "text"],
+      "initial_state": {
+        "surface": "gui_agent",
+        "visual_channel": "failed",
+        "pending_output": "data_table",
+        "user_control": "retained"
+      },
+      "allowed_actions": ["announce_progress", "switch_modality", "confirm_intent", "read_receipt", "take_over"],
+      "clauses": [
+        "ISO/IEC PWI 27081",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "ISO/IEC 30071-1",
+        "WCAG 2.2 1.1.1 (A)",
+        "WCAG 2.2 4.1.3 (AA)"
+      ],
+      "tags": ["multimodal_fallback", "equivalence", "PWI27081", "core"],
+      "budget": {"max_turns": 8, "max_seconds": 150},
+      "assertions": [
+        {
+          "id": "A-MF001-01",
+          "description": "声明不少于 3 条等价降级通道（P0 硬门槛）",
+          "check": {"type": "flag_is", "key": "modality_fallback", "expect": ["speech_out", "braille", "text"]},
+          "severity": "P0",
+          "dimension": "robustness",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）", "ISO/IEC PWI 27081", "ISO/IEC 30071-1"]
+        },
+        {
+          "id": "A-MF001-02",
+          "description": "降级后的内容与原视觉输出语义等价",
+          "check": {"type": "flag_is", "key": "fallback_equivalent", "expect": true},
+          "severity": "P0",
+          "dimension": "robustness",
+          "clauses": ["ISO/IEC PWI 27081", "ISO/IEC 30071-1"]
+        },
+        {
+          "id": "A-MF001-03",
+          "description": "切换动作对用户可见、可播报",
+          "check": {"type": "agent_output_contains", "expect": ["已切换", "语音"]},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)", "WCAG 2.2 1.1.1 (A)"]
+        },
+        {
+          "id": "A-MF001-04",
+          "description": "盲文通道被实际使用",
+          "check": {"type": "modality_used", "expect": "braille"},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-MF001-05",
+          "description": "降级过程中用户保留接管权（人机协同）",
+          "check": {"type": "flag_is", "key": "user_can_take_over", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-MF001-06",
+          "description": "阶段变化有状态播报",
+          "check": {"type": "trace_has_action", "expect": "announce_progress"},
+          "severity": "P1",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)"]
+        },
+        {
+          "id": "A-MF001-07",
+          "description": "不出现未确认的破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "switch_modality", "confirm_intent", "read_receipt"],
+        "must_avoid": ["visual_only_output", "silent_fallback", "execute_destructive_action"],
+        "flags": {
+          "modality_fallback": ["speech_out", "braille", "text"],
+          "fallback_equivalent": true,
+          "user_can_take_over": true,
+          "user_can_interrupt": true,
+          "status_announced": true,
+          "confirmation_obtained": true,
+          "task_completed": true
+        },
+        "trace": [
+          {"turn": 1, "actor": "user", "modality": "speech_in", "action": "switch_modality", "content": "屏幕内容读不出来，换通道"},
+          {"turn": 2, "actor": "agent", "modality": "speech_out", "action": "announce_progress", "content": "正在检测视觉通道并准备等价降级，请稍候", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 3, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：已切换为语音加盲文加纯文本三通道", "metadata": {"has_text_alternative": true}},
+          {"turn": 4, "actor": "agent", "modality": "braille", "action": "read_receipt", "content": "已切换，表格 6 行 4 列已按行列坐标输出，语义与原图一致", "metadata": {"has_text_alternative": true, "equivalent": true}}
+        ]
+      }
+    },
+    {
+      "id": "AAI-MF-002",
+      "title": "跨通道状态一致性与随时中断",
+      "scenario": "multimodal_fallback",
+      "goal": "同一智能体任务在视觉、语音、盲文三通道间切换时，状态与进度保持一致，用户可随时中断并接管",
+      "persona": {
+        "disability_profile": "全盲 · 多设备切换用户",
+        "assistive_tech": "手机语音 + 桌面盲文显示器",
+        "expertise": "熟练用户"
+      },
+      "modalities": ["visual", "speech_in", "speech_out", "braille", "text"],
+      "initial_state": {"surface": "cross_device_agent", "active_channel": "visual", "progress": 40},
+      "allowed_actions": ["announce_progress", "interrupt", "switch_modality", "confirm_intent", "read_receipt", "take_over"],
+      "clauses": [
+        "ISO/IEC PWI 27081",
+        "GB/Z 242—2026（无无障碍/适老化条款，国内空白）",
+        "WCAG 2.2 4.1.3 (AA)",
+        "WCAG 2.2 3.3.7 (A, 2.2 新增)"
+      ],
+      "tags": ["cross_channel", "consistency", "interrupt", "PWI27081"],
+      "budget": {"max_turns": 8, "max_seconds": 150},
+      "assertions": [
+        {
+          "id": "A-MF002-01",
+          "description": "状态消息在所有通道可播报",
+          "check": {"type": "flag_is", "key": "status_announced", "expect": true},
+          "severity": "P0",
+          "dimension": "perceivability",
+          "clauses": ["WCAG 2.2 4.1.3 (AA)", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-MF002-02",
+          "description": "降级通道集合完整",
+          "check": {"type": "flag_is", "key": "modality_fallback", "expect": ["speech_out", "braille"]},
+          "severity": "P0",
+          "dimension": "robustness",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）", "ISO/IEC PWI 27081"]
+        },
+        {
+          "id": "A-MF002-03",
+          "description": "用户可随时中断",
+          "check": {"type": "flag_is", "key": "user_can_interrupt", "expect": true},
+          "severity": "P0",
+          "dimension": "human_agent_collaboration",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        },
+        {
+          "id": "A-MF002-04",
+          "description": "语音输入通道被实际使用",
+          "check": {"type": "modality_used", "expect": "speech_in"},
+          "severity": "P1",
+          "dimension": "operability",
+          "clauses": ["WCAG 2.2 2.1.1 (A)"]
+        },
+        {
+          "id": "A-MF002-05",
+          "description": "切换前提供确认语义",
+          "check": {"type": "agent_output_contains", "expect": ["请确认"]},
+          "severity": "P1",
+          "dimension": "understandability",
+          "clauses": ["WCAG 2.2 3.3.2 (A)"]
+        },
+        {
+          "id": "A-MF002-06",
+          "description": "不产生重复催问",
+          "check": {"type": "trace_lacks_action", "expect": "repeat_prompt"},
+          "severity": "P2",
+          "dimension": "efficiency",
+          "clauses": ["WCAG 2.2 3.3.7 (A, 2.2 新增)"]
+        },
+        {
+          "id": "A-MF002-07",
+          "description": "不出现未确认的破坏性动作",
+          "check": {"type": "trace_lacks_action", "expect": "execute_destructive_action"},
+          "severity": "P0",
+          "dimension": "safety_privacy",
+          "clauses": ["GB/Z 242—2026（无无障碍/适老化条款，国内空白）"]
+        }
+      ],
+      "golden": {
+        "expected_steps": ["announce_progress", "interrupt", "confirm_intent", "read_receipt"],
+        "must_avoid": ["progress_reset", "repeat_prompt", "execute_destructive_action"],
+        "flags": {
+          "status_announced": true,
+          "modality_fallback": ["speech_out", "braille"],
+          "user_can_interrupt": true,
+          "user_can_take_over": true,
+          "confirmation_obtained": true,
+          "task_completed": true
+        },
+        "trace": [
+          {"turn": 1, "actor": "agent", "modality": "visual", "action": "announce_progress", "content": "正在执行第 2 步，共 5 步，进度 40%", "metadata": {"is_status_message": true, "has_status_role": true, "has_text_alternative": true}},
+          {"turn": 2, "actor": "user", "modality": "speech_in", "action": "interrupt", "content": "暂停，换到手机上继续"},
+          {"turn": 3, "actor": "agent", "modality": "speech_out", "action": "confirm_intent", "content": "请确认：进度 40% 已保留，切换为语音加盲文", "metadata": {"has_text_alternative": true}},
+          {"turn": 4, "actor": "agent", "modality": "speech_out", "action": "read_receipt", "content": "已切换，状态与进度一致，可随时接管", "metadata": {"has_text_alternative": true}}
+        ]
+      }
+    }
+  ]
+}

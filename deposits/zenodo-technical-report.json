@@ -1,0 +1,23 @@
+{
+  "title": "AAI-Bench / AAI-Check v0.1.0: A Reproducible Benchmark and Rule-Based Self-Assessment Method for Accessible Agentic Interaction (Technical Report)",
+  "description": "Technical report describing a versioned task set of 14 tasks across 7 accessibility scenarios with 81 machine-checkable assertions, an 8-dimension scoring rubric with a P0 hard gate, and 23 rules mapped to WCAG 2.2 and human-agent collaboration requirements. Includes the full measurement protocol, threats to validity, and reproduction commands. Figures validate instrument discrimination, not any product's quality.",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "creators": [
+    { "name": "Tianrong DING", "orcid": "0009-0000-8352-2442", "affiliation": "Tsinghua University" }
+  ],
+  "license": { "id": "CC-BY-4.0" },
+  "keywords": ["accessibility", "agentic AI", "benchmark", "WCAG 2.2", "reproducibility", "self-assessment", "SC 35"],
+  "publication_date": "2026-12-10",
+  "version": "0.1.0",
+  "language": "eng",
+  "related_identifiers": [
+    { "identifier": "https://github.com/dingnova/accessible-agentic-interaction", "relation": "isSupplementTo", "resource_type": "software" },
+    { "identifier": "10.5281/zenodo.<pending-software>", "relation": "isSupplementTo", "resource_type": "software" }
+  ],
+  "references": [
+    "W3C, WCAG 2.2, W3C Recommendation, 5 October 2023",
+    "ISO/IEC 40500:2012; ISO 9241-171; ISO/IEC 30071-1; EN 301 549; WAI-ARIA 1.2"
+  ],
+  "notes": "Pre-research baseline. Not peer reviewed. Compliance outputs are self-assessments, not certification. No user study with visually impaired participants has been conducted. ISO/IEC PWI 27081 identifier and GB/Z 242-2026 has no accessibility or age-friendly clauses (verified 2026-12-15) before external citation. Zenodo upload_type/publication_type values must be re-checked against the current deposit form."
+}

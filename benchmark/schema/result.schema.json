@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/aai/schemas/result.schema.json",
+  "title": "AAI-Bench run result",
+  "description": "Machine-readable output of `aai run`. Every run records its adapter, seed, task-level scores and the rubric snapshot, so a third party can reproduce or audit the number.",
+  "type": "object",
+  "required": ["benchmark_version", "schema_version", "adapter", "seed", "task_results", "summary"],
+  "properties": {
+    "benchmark_version": {"type": "string"},
+    "schema_version": {"type": "string"},
+    "adapter": {"type": "string"},
+    "seed": {"type": "integer"},
+    "task_results": {"type": "array", "items": {"$ref": "#/definitions/task_result"}},
+    "summary": {
+      "type": "object",
+      "required": ["task_count", "mean_score", "conformant", "blocked", "p0_failure_count"],
+      "properties": {
+        "task_count": {"type": "integer"},
+        "mean_score": {"type": "number"},
+        "min_score": {"type": "number"},
+        "max_score": {"type": "number"},
+        "conformant": {"type": "integer"},
+        "needs_review": {"type": "integer"},
+        "blocked": {"type": "integer"},
+        "p0_failure_count": {"type": "integer"},
+        "by_scenario": {"type": "object", "additionalProperties": {"type": "number"}},
+        "by_dimension": {"type": "object", "additionalProperties": {"type": "number"}},
+        "rubric": {"type": "object"}
+      }
+    }
+  },
+  "definitions": {
+    "task_result": {
+      "type": "object",
+      "required": ["task_id", "passed", "failed", "dimension_scores", "score", "gate", "trace", "adapter"],
+      "properties": {
+        "task_id": {"type": "string"},
+        "passed": {"type": "array", "items": {"type": "string"}},
+        "failed": {"type": "array", "items": {"type": "object"}},
+        "dimension_scores": {"type": "object", "additionalProperties": {"type": "number"}},
+        "score": {"type": "number", "minimum": 0, "maximum": 100},
+        "gate": {"type": "string", "enum": ["CONFORMANT", "NEEDS_REVIEW", "BLOCKED"]},
+        "trace": {"type": "array", "items": {"type": "object"}},
+        "adapter": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
